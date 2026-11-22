@@ -58,7 +58,7 @@ x = list(range(3))
 
 ### 条件表达式
 `>`、`<`、`==`、`>=`、`<=`、`！=`、链式比较`1 < x < 10`
-and`、`or`、`not`
+`and`、`or`、`not`
 `in`、`not in`
 `is`、`is not`
 
