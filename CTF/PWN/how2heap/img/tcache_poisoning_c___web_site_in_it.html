@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html [
+	<!ENTITY nbsp "&#xA0;">
+	<!ENTITY sdot "&#x22C5;">
+]>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US">
+<!-- git web interface version 2.43.7, (C) 2005-2006, Kay Sievers <kay.sievers@vrfy.org>, Christian Gierke -->
+<!-- git core binaries version 2.43.7 -->
+<head>
+<meta name="generator" content="gitweb/2.43.7 git/2.43.7"/>
+<meta name="robots" content="index, nofollow"/>
+<title>sourceware.org Git - glibc.git/commit</title>
+<base href="https://sourceware.org/git" />
+<link rel="stylesheet" type="text/css" href="static/gitweb.css"/>
+<link rel="alternate" title="glibc.git - log - RSS feed" href="/git?p=glibc.git;a=rss" type="application/rss+xml" />
+<link rel="alternate" title="glibc.git - log - RSS feed (no merges)" href="/git?p=glibc.git;a=rss;opt=--no-merges" type="application/rss+xml" />
+<link rel="alternate" title="glibc.git - log - Atom feed" href="/git?p=glibc.git;a=atom" type="application/atom+xml" />
+<link rel="alternate" title="glibc.git - log - Atom feed (no merges)" href="/git?p=glibc.git;a=atom;opt=--no-merges" type="application/atom+xml" />
+<link rel="shortcut icon" href="static/git-favicon.png" type="image/png" />
+</head>
+<body>
+<div class="page_header">
+<a href="https://git-scm.com/" title="git homepage"><img alt="git" class="logo" height="27" src="static/git-logo.png" width="72" /></a><a href="/git">git://sourceware.org</a> / <a href="/git?p=glibc.git;a=summary">glibc.git</a> / commit
+</div>
+<div class="page_nav">
+<a href="/git?p=glibc.git;a=summary">summary</a> | <a href="/git?p=glibc.git;a=shortlog;h=77dc0d8643aa99c92bf671352b0a8adde705896f">shortlog</a> | <a href="/git?p=glibc.git;a=log;h=77dc0d8643aa99c92bf671352b0a8adde705896f">log</a> | commit | <a href="/git?p=glibc.git;a=commitdiff;h=77dc0d8643aa99c92bf671352b0a8adde705896f">commitdiff</a> | <a href="/git?p=glibc.git;a=tree;h=b923a316fb159a97d39d38ec39d6c72d4f1a53c1;hb=77dc0d8643aa99c92bf671352b0a8adde705896f">tree</a><br/>
+(parent: <a href="/git?p=glibc.git;a=commit;h=7a0dcfc6439cd4e19bf393c2e2347e385361a82c">7a0dcfc</a>) | <a href="/git?p=glibc.git;a=patch;h=77dc0d8643aa99c92bf671352b0a8adde705896f">patch</a><br/>
+</div>
+<div class="header">
+<a class="title" href="/git?p=glibc.git;a=commitdiff;h=77dc0d8643aa99c92bf671352b0a8adde705896f">Fix assertion in malloc.c:tcache_get.</a>
+</div>
+<div class="title_text">
+<table class="object_header">
+<tr><td>author</td><td>Joseph Myers &lt;joseph@codesourcery.com&gt;</td><td rowspan="2"></td></tr>
+<tr><td></td><td><span class="datetime">Mon, 4 Feb 2019 23:46:58 +0000</span> (23:46 +0000)</td></tr>
+<tr><td>committer</td><td>Joseph Myers &lt;joseph@codesourcery.com&gt;</td><td rowspan="2"></td></tr>
+<tr><td></td><td><span class="datetime">Mon, 4 Feb 2019 23:46:58 +0000</span> (23:46 +0000)</td></tr>
+<tr><td>commit</td><td class="sha1">77dc0d8643aa99c92bf671352b0a8adde705896f</td></tr>
+<tr><td>tree</td><td class="sha1"><a class="list" href="/git?p=glibc.git;a=tree;h=b923a316fb159a97d39d38ec39d6c72d4f1a53c1;hb=77dc0d8643aa99c92bf671352b0a8adde705896f">b923a316fb159a97d39d38ec39d6c72d4f1a53c1</a></td><td class="link"><a href="/git?p=glibc.git;a=tree;h=b923a316fb159a97d39d38ec39d6c72d4f1a53c1;hb=77dc0d8643aa99c92bf671352b0a8adde705896f">tree</a></td></tr>
+<tr><td>parent</td><td class="sha1"><a class="list" href="/git?p=glibc.git;a=commit;h=7a0dcfc6439cd4e19bf393c2e2347e385361a82c">7a0dcfc6439cd4e19bf393c2e2347e385361a82c</a></td><td class="link"><a href="/git?p=glibc.git;a=commit;h=7a0dcfc6439cd4e19bf393c2e2347e385361a82c">commit</a> | <a href="/git?p=glibc.git;a=commitdiff;h=77dc0d8643aa99c92bf671352b0a8adde705896f;hp=7a0dcfc6439cd4e19bf393c2e2347e385361a82c">diff</a></td></tr>
+</table></div>
+<div class="page_body">
+Fix&nbsp;assertion&nbsp;in&nbsp;malloc.c:tcache_get.<br/>
+<br/>
+One&nbsp;of&nbsp;the&nbsp;warnings&nbsp;that&nbsp;appears&nbsp;with&nbsp;-Wextra&nbsp;is&nbsp;&quot;ordered&nbsp;comparison<br/>
+of&nbsp;pointer&nbsp;with&nbsp;integer&nbsp;zero&quot;&nbsp;in&nbsp;malloc.c:tcache_get,&nbsp;for&nbsp;the<br/>
+assertion:<br/>
+<br/>
+&nbsp;&nbsp;assert&nbsp;(tcache-&gt;entries[tc_idx]&nbsp;&gt;&nbsp;0);<br/>
+<br/>
+Indeed,&nbsp;a&nbsp;&quot;&gt;&nbsp;0&quot;&nbsp;comparison&nbsp;does&nbsp;not&nbsp;make&nbsp;sense&nbsp;for<br/>
+tcache-&gt;entries[tc_idx],&nbsp;which&nbsp;is&nbsp;a&nbsp;pointer.&nbsp;&nbsp;My&nbsp;guess&nbsp;is&nbsp;that<br/>
+tcache-&gt;counts[tc_idx]&nbsp;is&nbsp;what&#39;s&nbsp;intended&nbsp;here,&nbsp;and&nbsp;this&nbsp;patch&nbsp;changes<br/>
+the&nbsp;assertion&nbsp;accordingly.<br/>
+<br/>
+Tested&nbsp;for&nbsp;x86_64.<br/>
+<br/>
+	*&nbsp;malloc/malloc.c&nbsp;(tcache_get):&nbsp;Compare&nbsp;tcache-&gt;counts[tc_idx]<br/>
+	with&nbsp;0,&nbsp;not&nbsp;tcache-&gt;entries[tc_idx].<br/>
+</div>
+<div class="list_head">
+</div>
+<table class="diff_tree">
+<tr class="dark">
+<td><a class="list" href="/git?p=glibc.git;a=blob;f=ChangeLog;h=17d53b181a5896e7ca51e65d80d069106c69ca11;hb=77dc0d8643aa99c92bf671352b0a8adde705896f">ChangeLog</a></td>
+<td></td>
+<td class="link"><a href="/git?p=glibc.git;a=blobdiff;f=ChangeLog;h=17d53b181a5896e7ca51e65d80d069106c69ca11;hp=d73c815c37351b007e7a54a8460ffb9917435546;hb=77dc0d8643aa99c92bf671352b0a8adde705896f;hpb=7a0dcfc6439cd4e19bf393c2e2347e385361a82c">diff</a> | <a href="/git?p=glibc.git;a=blob;f=ChangeLog;h=17d53b181a5896e7ca51e65d80d069106c69ca11;hb=77dc0d8643aa99c92bf671352b0a8adde705896f">blob</a> | <a href="/git?p=glibc.git;a=history;f=ChangeLog;hb=77dc0d8643aa99c92bf671352b0a8adde705896f">history</a></td>
+</tr>
+<tr class="light">
+<td><a class="list" href="/git?p=glibc.git;a=blob;f=malloc/malloc.c;h=13fc1f2049c0f3e87b47a59d0098ff6fd00f7cde;hb=77dc0d8643aa99c92bf671352b0a8adde705896f">malloc/malloc.c</a></td>
+<td></td>
+<td class="link"><a href="/git?p=glibc.git;a=blobdiff;f=malloc/malloc.c;h=13fc1f2049c0f3e87b47a59d0098ff6fd00f7cde;hp=feaf7ee0bf362ed86375c290d7f55a75c3d2edcf;hb=77dc0d8643aa99c92bf671352b0a8adde705896f;hpb=7a0dcfc6439cd4e19bf393c2e2347e385361a82c">diff</a> | <a href="/git?p=glibc.git;a=blob;f=malloc/malloc.c;h=13fc1f2049c0f3e87b47a59d0098ff6fd00f7cde;hb=77dc0d8643aa99c92bf671352b0a8adde705896f">blob</a> | <a href="/git?p=glibc.git;a=history;f=malloc/malloc.c;hb=77dc0d8643aa99c92bf671352b0a8adde705896f">history</a></td>
+</tr>
+</table>
+<div class="page_footer">
+<div class="page_footer_text">GNU C Library master sources</div>
+<a class="rss_logo" href="/git?p=glibc.git;a=rss" title="log RSS feed">RSS</a>
+<a class="rss_logo" href="/git?p=glibc.git;a=atom" title="log Atom feed">Atom</a>
+</div>
+<div id="generating_info">
+This page took <span id="generating_time" class="time_span">0.099884 seconds </span> and <span id="generating_cmd">5</span> git commands  to generate.
+</div>
+<script type="text/javascript" src="static/gitweb.js"></script>
+<script type="text/javascript">
+window.onload = function () {
+	var tz_cookie = { name: 'gitweb_tz', expires: 14, path: '/' };
+	onloadTZSetup('local', tz_cookie, 'datetime');
+};
+</script>
+</body>
+</html>
