@@ -12,9 +12,11 @@ Intel和AT&T汇编语法的差别[[asm汇编(x86)#Intel汇编语法 与 AT&T汇�
 - [[#jmp]]
 - [[#je]]
 - [[#jne]]
+- [[#jg]]
 - [[#leave]]
 - [[#mov]]
 - [[#ret]]
+- [[#test]]
 
 ### 汇编指令
 
@@ -59,9 +61,22 @@ Intel和AT&T汇编语法的差别[[asm汇编(x86)#Intel汇编语法 与 AT&T汇�
 在`je`前使用[[#cmp]]比较，修改零标志位ZF的值（当两数相等，cmp将ZF置为1）。然后使用`je`，使两数相等时跳转
 ###### jne
 与[[#je]]相反，不相等就跳转。
+###### jl
+`Jump if Less` 有符号数小于时跳转，即左操作数小于右操作数，判断  `SF ≠ OF（符号标志和溢出标志不同）`
+###### jg
+`Jump if Greater`，大于时跳转，用于有符号数。无符号数用 `ja（Jump if Above）`。
+`jg` 比较 `ZF=0` 且 `SF=OF`（请查看[[#cmp]]处的标志位表），即**前一次比较的左操作数大于右操作数**，一般跟在 [[#cmp]]（执行减法并更新标志位） 或 [[#test]] 之后
+###### jng
+`Jump if Not Greater` 有符号数‌不大于时跳转，即左操作数小于等于右操作数(left <= right)，与[[#jg]]相反。
+判断 `ZF = 1 或 SF ≠ OF` 时跳转
 ###### leave
 相当于`mov rsp, rbp; pop rbp`
 ###### mov
 把数据从源位置复制到目标位置，源位置的值不变。如`mov rsp rbp` (Intel)将rbp中的值复制到rsp中，`movl %eax, %ebx` (AT&T)将eax 的值复制到 ebx（`l`意味移动4字节）
 ###### ret
 相当于`pop rip`
+###### test
+test 对两个操作数做按位与运算（AND），丢弃结果，更新标志位（按位与结果为0则使零标志位`ZF=1`，否则`ZF=0`；符号标志位`SF`为结果的最高位；清零`CF` 和 `OF`）。
+常用于：
+- **检查是否为零**‌：如 `test eax, eax`，仅当 eax 为 0 时结果为0（使 ZF = 1），配合 `JZ/JNZ` 实现条件跳转。
+- ‌**测试特定位**‌：如 `test al, 01h` 检查最低位是否为 1
