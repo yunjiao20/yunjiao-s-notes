@@ -67,7 +67,7 @@ default:    lea  rdi, str.not_in_1_to_4
 case_end:   leave
             ret
 ```
-而实际上，gcc 默认的优化会把汇编优化为这样（radare2 反汇编）
+而实际上，gcc 默认编译出来的为这样（radare2 反汇编，汇编已经我手动处理）
 ```
 ; main
         ; ... ... 省略 ... ...
@@ -105,6 +105,16 @@ end:    mov eax, 0
         leave
         ret                        
 ```
+###### test-jg
+这里提一下 `test eax, eax; jg pn` 的含义，请查看 [[asm汇编指令(x86)]]
+- `test eax, eax` 对两个 `eax` 进行按位与（AND）操作
+	- 仅当 `eax == 0` 时按位与结果为 0，使 `ZF == 1`
+	- OF清零，而当eax最高位(符号位)为0时为 `SF == 0`
+	- （_`test: 按位与结果为0则使零标志位 ZF=1，否则 ZF=0；符号标志位 SF 为结果的最高位；清零 CF 和 OF`[[asm汇编指令(x86)#test]]_）
+- 而 `jg(Jump if Greater 大于时跳转)`[[asm汇编指令(x86)#jg]] 检查 `ZF==0 且 SF==OF`。
+	- 当 `eax == 0` 时，`test eax, eax` 使 `ZF == 1`， 不满足 `ZF==0`，不跳转
+	- 这里 eax 存放的是 int 型，是有符号数，最高位为符号位。`test eax, eax` 清零了 OF，当 eax 是正数，符号位(最高位)为 0，`SF=0`，满足 `SF==OF`；而当 eax 是负数，符号位(最高位)为 1，`SF=1`，不满足 `SF==OF`
+因此，这里的 `test eax, eax; jg` 效果为当 `eax > 0` 时跳转(_满足`ZF==0 且 SF==OF`_)（当 `eax == 0`，`ZF==1`，不满足 `ZF==0`；当 `eax < 0`，`SF=1, OF=0`，不满足 `SF==OF`）
 ###### ghidra C伪代码
 所以在使用 `ghidra` 反汇编成 C 伪代码时变成了这样，`switch-case`变为一堆可读性很低的`if`导致失真。**==🔴下次看到类似C伪代码时应注意到这应该可以简化为 `switch-case`==
 ```C
@@ -135,3 +145,5 @@ undefined8 main(void)
   return 0;
 }
 ```
+
+在使用更大的优化选项如`-O3`时，流程会更混乱

@@ -66,6 +66,8 @@ Intel和AT&T汇编语法的差别[[asm汇编(x86)#Intel汇编语法 与 AT&T汇�
 ###### jg
 `Jump if Greater`，大于时跳转，用于有符号数。无符号数用 `ja（Jump if Above）`。
 `jg` 比较 `ZF=0` 且 `SF=OF`（请查看[[#cmp]]处的标志位表），即**前一次比较的左操作数大于右操作数**，一般跟在 [[#cmp]]（执行减法并更新标志位） 或 [[#test]] 之后
+
+如`test eax, eax; jg` :   [[switch-case#test-jg]]
 ###### jng
 `Jump if Not Greater` 有符号数‌不大于时跳转，即左操作数小于等于右操作数(left <= right)，与[[#jg]]相反。
 判断 `ZF = 1 或 SF ≠ OF` 时跳转
